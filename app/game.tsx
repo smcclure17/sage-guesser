@@ -119,7 +119,7 @@ export function Game({ deck }: { deck: Photo[] }) {
 
 function Welcome({ onDeal, tooFew }: { onDeal: () => void; tooFew: boolean }) {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-amber px-6 text-center">
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-sage px-6 text-center">
       <Drawing name="logo" scale={0.37} />
       <h1 className="mt-5 font-display text-5xl leading-none font-bold tracking-tight sm:text-6xl">{TITLE}</h1>
       <p className="mt-3 text-xl text-balance">Line up the photos of sage from youngest to oldest :)</p>
