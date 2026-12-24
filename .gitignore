@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original photos (contain GPS locations; public/photos has the stripped copies)
+/photos/
