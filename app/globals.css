@@ -1,41 +1,21 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-bricolage);
-  --color-table: #1d3a35;
-  --color-table-deep: #142b27;
-  --color-card: #fffcf5;
-  --color-ink: #1c1a17;
-  --color-ink-soft: #5f584d;
-  --color-bandana: #ff7a2e;
-  --color-chalk: #f3efe2;
+  --font-sans: var(--font-franklin);
+  --font-display: var(--font-rokkitt);
+  --color-ink: #121212;
+  --color-quiet: #6b6b6b;
+  --color-rule: #dcdcdc;
+  --color-amber: #f4ab5c;
 }
 
 body {
-  background: var(--color-table);
-  color: var(--color-chalk);
-  font-family: var(--font-sans), system-ui, sans-serif;
-}
-
-/* The living-room rug, used for the card backs. */
-.rug {
-  background: repeating-linear-gradient(
-    180deg,
-    #7a2a2e 0 14px,
-    #c4562f 14px 22px,
-    #d9a441 22px 27px,
-    #6d7a3a 27px 41px,
-    #2c4a52 41px 48px,
-    #c4562f 48px 54px,
-    #4b1f2a 54px 66px
-  );
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-franklin), system-ui, sans-serif;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-bandana);
-  outline-offset: 3px;
-}
-
-dialog::backdrop {
-  background: rgb(10 20 18 / 0.88);
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
 }

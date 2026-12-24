@@ -1,8 +1,13 @@
-import { motion, Reorder, useDragControls } from "motion/react";
+import { motion, Reorder, useDragControls, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useRef } from "react";
 import { DOG_NAME } from "@/lib/dog";
 import { formatDate, HAND_SIZE, type Photo } from "@/lib/game";
+
+// The reveal runs in sequence: cards slide into order, photos shrink, dates appear.
+const SLIDE = 0.6;
+const SHRINK = 0.4;
+const EASE = [0.65, 0, 0.35, 1] as const;
 
 const ORDINALS = ["1st", "2nd", "3rd", "4th", "5th"];
 
@@ -19,6 +24,7 @@ type Props = {
 export function PhotoCard({ photo, index, wide, guessedIndex, onMove, onZoom }: Props) {
   const controls = useDragControls();
   const dragged = useRef(false);
+  const reducedMotion = useReducedMotion();
   const revealed = guessedIndex !== null;
   const position = index + 1;
 
@@ -38,11 +44,11 @@ export function PhotoCard({ photo, index, wide, guessedIndex, onMove, onZoom }: 
       onDrag={(_, { offset }) => {
         if (Math.hypot(offset.x, offset.y) > 8) dragged.current = true;
       }}
-      initial={{ opacity: 0, y: -80, rotate: -6 }}
-      animate={{ opacity: 1, y: 0, rotate: 0, transition: { delay: index * 0.07 } }}
-      whileDrag={{ scale: 1.04, zIndex: 10, boxShadow: "0 14px 30px rgb(0 0 0 / 0.5)" }}
-      transition={{ layout: { type: "spring", duration: revealed ? 0.9 : 0.4, bounce: 0.15 } }}
-      className={`relative flex min-h-0 min-w-0 flex-1 basis-0 select-none rounded-xl bg-card p-1.5 text-ink shadow-[0_3px_10px_rgb(0_0_0/0.35)] lg:flex-col lg:p-2 ${
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0, transition: { delay: index * 0.05, duration: 0.25 } }}
+      whileDrag={{ scale: 1.03, zIndex: 10, boxShadow: "0 8px 24px rgb(0 0 0 / 0.3)" }}
+      transition={{ layout: revealed ? { duration: SLIDE, ease: EASE } : { type: "spring", duration: 0.4, bounce: 0 } }}
+      className={`relative flex min-h-0 min-w-0 flex-1 basis-0 select-none rounded-md bg-white lg:flex-col ${
         revealed ? "" : "touch-none"
       }`}
     >
@@ -60,7 +66,7 @@ export function PhotoCard({ photo, index, wide, guessedIndex, onMove, onZoom }: 
           const to = index + step;
           if (to >= 0 && to < HAND_SIZE) onMove(index, to);
         }}
-        className={`relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg bg-table-deep [-webkit-touch-callout:none] ${
+        className={`relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-md bg-rule [-webkit-touch-callout:none] ${
           revealed ? "cursor-zoom-in" : "cursor-grab active:cursor-grabbing"
         }`}
       >
@@ -74,34 +80,31 @@ export function PhotoCard({ photo, index, wide, guessedIndex, onMove, onZoom }: 
           className="object-cover"
           style={{ objectPosition: photo.focus }}
         />
-        {!revealed && (
-          <span className="absolute top-1.5 left-1.5 flex size-8 items-center justify-center rounded-full bg-card text-lg font-extrabold tabular-nums">
-            {position}
-          </span>
-        )}
       </button>
 
-      {/* Opens up once checked, making room for the date beside (or under) the photo. */}
-      <div
-        className={`shrink-0 overflow-hidden transition-[width,height] delay-500 duration-500 motion-reduce:transition-none lg:w-full ${
-          revealed ? "w-[54%] lg:h-32" : "w-0 lg:h-0"
-        }`}
+      {/* Makes room for the date beside (or under) the photo. Not a CSS transition:
+          those are dropped when React moves a card's DOM node to its new place. */}
+      <motion.div
+        initial={false}
+        animate={wide ? { width: "100%", height: revealed ? 96 : 0 } : { width: revealed ? "54%" : "0%", height: "auto" }}
+        transition={reducedMotion ? { duration: 0 } : { delay: SLIDE, duration: SHRINK, ease: EASE }}
+        className="shrink-0 overflow-hidden"
       >
         {revealed && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.9 + index * 0.18, duration: 0.35 }}
-            className="flex h-full w-[52vw] max-w-full flex-col justify-center pl-3 lg:w-full lg:pl-0 lg:text-center"
+            transition={{ delay: SLIDE + SHRINK + index * 0.1, duration: 0.3 }}
+            className="flex h-full w-[52vw] max-w-full flex-col justify-center pl-4 lg:w-full lg:justify-start lg:pt-3 lg:pl-0"
           >
-            <p className="text-lg leading-tight font-bold text-balance">{formatDate(photo.date)}</p>
-            {photo.caption && <p className="line-clamp-2 leading-snug">{photo.caption}</p>}
-            <p className="mt-1 text-base text-ink-soft">
-              {guessedIndex === index ? "✓ Right spot" : `You had it ${ORDINALS[guessedIndex]}`}
+            <p className="leading-tight font-semibold">{formatDate(photo.date)}</p>
+            {photo.caption && <p className="line-clamp-2 text-sm leading-snug">{photo.caption}</p>}
+            <p className="mt-1 text-sm text-quiet">
+              {guessedIndex === index ? "✓ Correct" : `You said ${ORDINALS[guessedIndex]}`}
             </p>
           </motion.div>
         )}
-      </div>
+      </motion.div>
     </Reorder.Item>
   );
 }

@@ -1,6 +1,18 @@
 export const HAND_SIZE = 5;
 export const MAX_SCORE = (HAND_SIZE * (HAND_SIZE - 1)) / 2;
 
+/** Result names, best first, each with the lowest score that earns it. */
+export const RESULTS = [
+  { name: "Perfect", from: MAX_SCORE },
+  { name: "Great", from: 8 },
+  { name: "Good", from: 5 },
+  { name: "Next time", from: 0 },
+];
+
+export function resultFor(score: number) {
+  return RESULTS.find((r) => score >= r.from)?.name;
+}
+
 /** Two photos closer together than this never share a hand. */
 const MIN_GAP_DAYS = 14;
 /** Prefer hands that cover at least this much time. */

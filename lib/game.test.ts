@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deal, formatDate, inOrder, scoreHand, type Photo } from "./game.ts";
+import { deal, formatDate, inOrder, resultFor, scoreHand, type Photo } from "./game.ts";
 
 const photo = (date: string): Photo => ({ id: date, src: "", width: 1, height: 1, caption: "", focus: "50% 50%", date });
 const five = ["2020-06", "2021-07-11T17:40:46", "2022", "2023-05-14", "2024-01-02"].map(photo);
@@ -10,6 +10,11 @@ test("scores each correctly ordered pair", () => {
   assert.equal(scoreHand([five[1], five[0], ...five.slice(2)]), 9);
   assert.equal(scoreHand([...five].reverse()), 0);
   assert.deepEqual(inOrder([...five].reverse()), five);
+});
+
+test("names each result", () => {
+  const names = [10, 9, 8, 7, 5, 4, 0].map(resultFor);
+  assert.deepEqual(names, ["Perfect", "Great", "Great", "Good", "Good", "Next time", "Next time"]);
 });
 
 test("formats full and partial dates without timezone drift", () => {
