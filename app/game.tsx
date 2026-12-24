@@ -1,17 +1,20 @@
 "use client";
 
-import { MotionConfig, Reorder } from "motion/react";
+import { MotionConfig, preloadFeatures, Reorder } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DOG_NAME, TITLE } from "@/lib/dog";
 import { deal, HAND_SIZE, inOrder, scoreHand, type Photo } from "@/lib/game";
+import { preload } from "@/lib/preload";
 import { loadGames, saveGame, type Game as SavedGame } from "@/lib/history";
-import { Drawing } from "./drawing";
-import { PhotoCard } from "./photo-card";
-import { Results } from "./results";
+import { Drawing, drawingImage } from "./drawing";
+import { CARD_SIZES, PhotoCard } from "./photo-card";
+import { MOOD_SCALE, MOODS, Results } from "./results";
 
 /** How many recently dealt photos to steer away from (two hands). */
 const REMEMBER = HAND_SIZE * 2;
+
+const ZOOM_SIZES = "96vw";
 
 const button = "h-12 rounded-full bg-ink text-base font-semibold text-white transition-colors hover:bg-black/80";
 
@@ -37,9 +40,19 @@ export function Game({ deck }: { deck: Photo[] }) {
   const [games, setGames] = useState<SavedGame[] | null>(null); // set while results are open
   const wide = useIsWide();
 
+  // While the opening screen is up, load the whole deck and the drag code, which
+  // Motion otherwise fetches only once the first cards are on screen.
+  useEffect(() => {
+    preloadFeatures().catch(() => {}); // it's asked for again when the cards render
+    for (const photo of deck) preload({ src: photo.src, fill: true, sizes: CARD_SIZES });
+    for (const name of Object.values(MOODS)) preload(drawingImage(name, MOOD_SCALE));
+  }, [deck]);
+
   function dealHand() {
     const next = deal(deck, recent);
     if (!next) return setTooFew(true);
+    // Enlarged photos can be bigger files, so load just this hand's.
+    for (const { src, width, height } of next) preload({ src, width, height, sizes: ZOOM_SIZES });
     setHand(next);
     setGuess(null);
     setGames(null);
@@ -106,7 +119,7 @@ export function Game({ deck }: { deck: Photo[] }) {
           className={`${button} mt-2 self-center px-8 lg:mt-4`}
           onClick={guess ? () => setGames(loadGames()) : check}
         >
-          {guess ? "View results" : "Submit"}
+          {guess ? "Fetch (hah) results" : "Submit"}
         </button>
       </main>
       {zoomed && <Zoom photo={zoomed} onClose={() => setZoomed(null)} />}
@@ -152,7 +165,7 @@ function Zoom({ photo, onClose }: { photo: Photo; onClose: () => void }) {
         src={photo.src}
         width={photo.width}
         height={photo.height}
-        sizes="96vw"
+        sizes={ZOOM_SIZES}
         loading="eager"
         alt={`${DOG_NAME}, enlarged`}
         className="h-auto max-h-[82dvh] w-auto max-w-[94vw]"

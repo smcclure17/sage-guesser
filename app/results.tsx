@@ -1,9 +1,15 @@
 import { useEffect, useRef } from "react";
-import { MAX_SCORE, resultFor, RESULTS } from "@/lib/game";
+import { MAX_SCORE, resultFor, RESULTS, type ResultName } from "@/lib/game";
 import type { Game } from "@/lib/history";
 import { Drawing, type DrawingName } from "./drawing";
 
-const MOODS: Record<string, DrawingName> = { Perfect: "logo", Great: "logo", "Not bad": "meh", "Next time": "sad" };
+export const MOOD_SCALE = 0.25;
+export const MOODS: Record<ResultName, DrawingName> = {
+  Pawfect: "logo",
+  Great: "logo",
+  "Not bad": "meh",
+  "That was ruff": "sad",
+};
 
 type Props = {
   /** The hand just played. */
@@ -21,7 +27,9 @@ export function Results({ score, games, onPlayAgain, onClose }: Props) {
 
   const results = games.map((g) => resultFor(g.score));
   const result = resultFor(score);
-  const counts = RESULTS.map(({ name }) => results.filter((r) => r === name).length);
+  const counts = RESULTS.map(
+    ({ name }) => results.filter((r) => r === name).length,
+  );
   const most = Math.max(1, ...counts);
 
   return (
@@ -36,16 +44,20 @@ export function Results({ score, games, onPlayAgain, onClose }: Props) {
     >
       <div className="relative px-6 pt-8 pb-6">
         <div className="flex justify-center">
-          <Drawing name={MOODS[result]} scale={0.25} />
+          <Drawing name={MOODS[result]} scale={MOOD_SCALE} />
         </div>
         <div id="result" className="mt-4 text-center">
-          <h2 className="font-display text-4xl leading-none font-bold tracking-tight">{result}</h2>
+          <h2 className="font-display text-4xl leading-none font-bold tracking-tight">
+            {result}
+          </h2>
           <p className="mt-2 text-xl tabular-nums">
             {score}/{MAX_SCORE}
           </p>
         </div>
 
-        <p className="mt-6 border-t border-rule pt-5 text-sm font-semibold">{games.length} played</p>
+        <p className="mt-6 border-t border-rule pt-5 text-sm font-semibold">
+          {games.length} played
+        </p>
 
         <table className="mt-3 w-full tabular-nums">
           <thead className="sr-only">
@@ -58,8 +70,15 @@ export function Results({ score, games, onPlayAgain, onClose }: Props) {
             {RESULTS.map(({ name }, i) => {
               const current = name === result;
               return (
-                <tr key={name} aria-current={current || undefined} className={current ? "font-bold" : ""}>
-                  <th scope="row" className={`w-24 text-left ${current ? "font-bold" : "font-normal"}`}>
+                <tr
+                  key={name}
+                  aria-current={current || undefined}
+                  className={current ? "font-bold" : ""}
+                >
+                  <th
+                    scope="row"
+                    className={`w-30 text-left whitespace-nowrap ${current ? "font-bold" : "font-normal"}`}
+                  >
                     {name}
                   </th>
                   <td className="h-9 border-l border-rule py-1 pr-9">
@@ -67,7 +86,15 @@ export function Results({ score, games, onPlayAgain, onClose }: Props) {
                       className={`relative h-full rounded-r ${current ? "bg-ink" : "bg-[#c8c8c8]"}`}
                       style={{ width: `${(counts[i] / most) * 100}%` }}
                     >
-                      <span className={counts[i] ? "absolute left-full pl-2 leading-7" : "sr-only"}>{counts[i]}</span>
+                      <span
+                        className={
+                          counts[i]
+                            ? "absolute left-full pl-2 leading-7"
+                            : "sr-only"
+                        }
+                      >
+                        {counts[i]}
+                      </span>
                     </div>
                   </td>
                 </tr>
@@ -90,7 +117,15 @@ export function Results({ score, games, onPlayAgain, onClose }: Props) {
           onClick={() => ref.current?.close()}
           className="absolute top-1 right-1 flex size-12 items-center justify-center"
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden
+          >
             <path d="M2 2l12 12M14 2 2 14" />
           </svg>
         </button>

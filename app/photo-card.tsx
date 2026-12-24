@@ -9,6 +9,8 @@ const SLIDE = 0.6;
 const SHRINK = 0.4;
 const EASE = [0.65, 0, 0.35, 1] as const;
 
+export const CARD_SIZES = "(min-width: 1024px) 640px, 96vw";
+
 const ORDINALS = ["1st", "2nd", "3rd", "4th", "5th"];
 
 type Props = {
@@ -74,7 +76,7 @@ export function PhotoCard({ photo, index, wide, guessedIndex, onMove, onZoom }: 
           src={photo.src}
           alt={DOG_NAME}
           fill
-          sizes="(min-width: 1024px) 640px, 96vw"
+          sizes={CARD_SIZES}
           loading="eager"
           draggable={false}
           className="object-cover"

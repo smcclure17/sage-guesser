@@ -13,16 +13,18 @@ const INK = {
 
 export type DrawingName = keyof typeof INK;
 
+export function drawingImage(name: DrawingName, scale: number) {
+  return { src: `/${name}.png`, width: Math.round(SHEET.width * scale), height: Math.round(SHEET.height * scale) };
+}
+
 export function Drawing({ name, scale }: { name: DrawingName; scale: number }) {
   const { left, width } = INK[name];
   return (
     // Multiply drops the white background on a colored page.
     <div className="relative overflow-hidden mix-blend-multiply" style={{ width: width * scale, height: HEIGHT * scale }}>
       <Image
-        src={`/${name}.png`}
+        {...drawingImage(name, scale)}
         alt=""
-        width={Math.round(SHEET.width * scale)}
-        height={Math.round(SHEET.height * scale)}
         loading="eager"
         className="absolute max-w-none"
         style={{ left: -left * scale, top: -TOP * scale }}

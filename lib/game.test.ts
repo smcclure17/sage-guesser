@@ -14,7 +14,7 @@ test("scores each correctly ordered pair", () => {
 
 test("names each result", () => {
   const names = [10, 9, 8, 7, 5, 4, 0].map(resultFor);
-  assert.deepEqual(names, ["Perfect", "Great", "Great", "Not bad", "Not bad", "Next time", "Next time"]);
+  assert.deepEqual(names, ["Pawfect", "Great", "Great", "Not bad", "Not bad", "That was ruff", "That was ruff"]);
 });
 
 test("formats full and partial dates without timezone drift", () => {

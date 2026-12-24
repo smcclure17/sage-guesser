@@ -3,13 +3,15 @@ export const MAX_SCORE = (HAND_SIZE * (HAND_SIZE - 1)) / 2;
 
 /** Result names, best first, each with the lowest score that earns it. */
 export const RESULTS = [
-  { name: "Perfect", from: MAX_SCORE },
+  { name: "Pawfect", from: MAX_SCORE },
   { name: "Great", from: 8 },
   { name: "Not bad", from: 5 },
-  { name: "Next time", from: 0 },
-];
+  { name: "That was ruff", from: 0 },
+] as const;
 
-export function resultFor(score: number) {
+export type ResultName = (typeof RESULTS)[number]["name"];
+
+export function resultFor(score: number): ResultName {
   return (RESULTS.find((r) => score >= r.from) ?? RESULTS[RESULTS.length - 1]).name;
 }
 
