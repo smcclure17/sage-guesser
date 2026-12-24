@@ -3,9 +3,10 @@
 import { MotionConfig, Reorder } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { DOG_NAME } from "@/lib/dog";
+import { DOG_NAME, TITLE } from "@/lib/dog";
 import { deal, HAND_SIZE, inOrder, scoreHand, type Photo } from "@/lib/game";
 import { loadGames, saveGame, type Game as SavedGame } from "@/lib/history";
+import { Drawing } from "./drawing";
 import { PhotoCard } from "./photo-card";
 import { Results } from "./results";
 
@@ -67,13 +68,13 @@ export function Game({ deck }: { deck: Photo[] }) {
   return (
     <MotionConfig reducedMotion="user">
       <main className="mx-auto flex h-dvh min-h-[480px] max-w-6xl flex-col px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
-        <h1 className="py-2 text-center font-display text-2xl leading-none font-bold sm:py-4 sm:text-4xl">
-          {DOG_NAME}, in Order
+        <h1 className="py-2 text-center font-display text-2xl leading-none font-bold tracking-tight sm:py-4 sm:text-4xl">
+          {TITLE}
         </h1>
 
         <div className="flex justify-between border-t border-rule pt-2 text-sm font-semibold sm:pt-4">
-          <span>Oldest</span>
-          <span className="hidden lg:inline">Newest</span>
+          <span>Youngest</span>
+          <span className="hidden lg:inline">Oldest</span>
         </div>
 
         <Reorder.Group
@@ -97,7 +98,7 @@ export function Game({ deck }: { deck: Photo[] }) {
           ))}
         </Reorder.Group>
 
-        <span className="text-sm font-semibold lg:hidden">Newest</span>
+        <span className="text-sm font-semibold lg:hidden">Oldest</span>
 
         <button
           key={guess ? "results" : "submit"}
@@ -119,9 +120,9 @@ export function Game({ deck }: { deck: Photo[] }) {
 function Welcome({ onDeal, tooFew }: { onDeal: () => void; tooFew: boolean }) {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-amber px-6 text-center">
-      <Image src="/sage.svg" alt="" width={88} height={88} loading="eager" unoptimized />
-      <h1 className="mt-5 font-display text-5xl leading-none font-bold sm:text-6xl">{DOG_NAME}, in Order</h1>
-      <p className="mt-3 text-xl text-balance">Drag five photos into order, oldest to newest.</p>
+      <Drawing name="logo" scale={0.37} />
+      <h1 className="mt-5 font-display text-5xl leading-none font-bold tracking-tight sm:text-6xl">{TITLE}</h1>
+      <p className="mt-3 text-xl text-balance">Line up the photos of sage from youngest to oldest :)</p>
       {tooFew ? (
         <p role="alert" className="mt-8">
           Not enough dated photos.

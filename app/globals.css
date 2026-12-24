@@ -2,7 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-franklin);
-  --font-display: var(--font-rokkitt);
+  --font-display: var(--font-zilla);
   --color-ink: #121212;
   --color-quiet: #6b6b6b;
   --color-rule: #dcdcdc;

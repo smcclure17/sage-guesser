@@ -1,6 +1,9 @@
 import { useEffect, useRef } from "react";
 import { MAX_SCORE, resultFor, RESULTS } from "@/lib/game";
 import type { Game } from "@/lib/history";
+import { Drawing, type DrawingName } from "./drawing";
+
+const MOODS: Record<string, DrawingName> = { Perfect: "logo", Great: "logo", "Not bad": "meh", "Next time": "sad" };
 
 type Props = {
   /** The hand just played. */
@@ -31,9 +34,12 @@ export function Results({ score, games, onPlayAgain, onClose }: Props) {
       }}
       className="m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-lg bg-white text-ink transition-opacity duration-300 backdrop:bg-black/50 backdrop:transition-opacity backdrop:duration-300 starting:opacity-0 starting:backdrop:opacity-0"
     >
-      <div className="relative px-6 pt-10 pb-6">
-        <div id="result" className="text-center">
-          <h2 className="font-display text-4xl leading-none font-bold">{result}</h2>
+      <div className="relative px-6 pt-8 pb-6">
+        <div className="flex justify-center">
+          <Drawing name={MOODS[result]} scale={0.25} />
+        </div>
+        <div id="result" className="mt-4 text-center">
+          <h2 className="font-display text-4xl leading-none font-bold tracking-tight">{result}</h2>
           <p className="mt-2 text-xl tabular-nums">
             {score}/{MAX_SCORE}
           </p>

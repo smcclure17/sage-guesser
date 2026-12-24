@@ -5,12 +5,12 @@ export const MAX_SCORE = (HAND_SIZE * (HAND_SIZE - 1)) / 2;
 export const RESULTS = [
   { name: "Perfect", from: MAX_SCORE },
   { name: "Great", from: 8 },
-  { name: "Good", from: 5 },
+  { name: "Not bad", from: 5 },
   { name: "Next time", from: 0 },
 ];
 
 export function resultFor(score: number) {
-  return RESULTS.find((r) => score >= r.from)?.name;
+  return (RESULTS.find((r) => score >= r.from) ?? RESULTS[RESULTS.length - 1]).name;
 }
 
 /** Two photos closer together than this never share a hand. */
