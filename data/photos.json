@@ -1,5 +1,55 @@
 [
   {
+    "id": "img-0305",
+    "source": "IMG_0305.jpeg",
+    "src": "/photos/img-0305.jpg",
+    "width": 1500,
+    "height": 2000,
+    "date": "2020-12-19T11:44:32",
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
+    "id": "img-3201",
+    "source": "IMG_3201.JPG",
+    "src": "/photos/img-3201.jpg",
+    "width": 479,
+    "height": 284,
+    "date": "2021-03-23T22:59:55",
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
+    "id": "img-3205",
+    "source": "IMG_3205.JPG",
+    "src": "/photos/img-3205.jpg",
+    "width": 396,
+    "height": 480,
+    "date": "2021-03-23T23:00:28",
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
+    "id": "img-3207",
+    "source": "IMG_3207.JPG",
+    "src": "/photos/img-3207.jpg",
+    "width": 480,
+    "height": 364,
+    "date": "2021-03-24T03:21:18",
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
+    "id": "img-3206",
+    "source": "IMG_3206.JPG",
+    "src": "/photos/img-3206.jpg",
+    "width": 480,
+    "height": 406,
+    "date": "2021-03-24T03:37:20",
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
     "id": "img-3860",
     "source": "IMG_3860.PNG",
     "src": "/photos/img-3860.jpg",
@@ -8,6 +58,26 @@
     "date": "2021-07-11T17:40:46",
     "caption": "",
     "focus": "50% 62%"
+  },
+  {
+    "id": "img-0086",
+    "source": "IMG_0086.PNG",
+    "src": "/photos/img-0086.jpg",
+    "width": 924,
+    "height": 2000,
+    "date": "2021-09-26T00:31:39",
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
+    "id": "img-0087",
+    "source": "IMG_0087.PNG",
+    "src": "/photos/img-0087.jpg",
+    "width": 924,
+    "height": 2000,
+    "date": "2021-09-26T00:31:41",
+    "caption": "",
+    "focus": "50% 50%"
   },
   {
     "id": "img-0608",
@@ -30,6 +100,16 @@
     "focus": "35% 37%"
   },
   {
+    "id": "img-1057",
+    "source": "IMG_1057.PNG",
+    "src": "/photos/img-1057.jpg",
+    "width": 1170,
+    "height": 1170,
+    "date": "2021-12-27T22:21:28",
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
     "id": "img-0941",
     "source": "IMG_0941.jpeg",
     "src": "/photos/img-0941.jpg",
@@ -38,6 +118,16 @@
     "date": "2022-02-03T19:40:44",
     "caption": "",
     "focus": "80% 50%"
+  },
+  {
+    "id": "img-0960",
+    "source": "IMG_0960.jpeg",
+    "src": "/photos/img-0960.jpg",
+    "width": 2000,
+    "height": 1500,
+    "date": "2022-02-26T16:14:50",
+    "caption": "",
+    "focus": "50% 50%"
   },
   {
     "id": "img-0980",
@@ -68,6 +158,16 @@
     "date": "2022-09-09T20:29:46",
     "caption": "",
     "focus": "50% 20%"
+  },
+  {
+    "id": "img-1120",
+    "source": "IMG_1120.jpeg",
+    "src": "/photos/img-1120.jpg",
+    "width": 1500,
+    "height": 2000,
+    "date": "2022-09-10T14:05:51",
+    "caption": "",
+    "focus": "50% 50%"
   },
   {
     "id": "fullsizerender",
@@ -116,6 +216,16 @@
     "width": 1500,
     "height": 2000,
     "date": "2023-05-14T13:28:15",
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
+    "id": "img-5602",
+    "source": "IMG_5602.HEIC",
+    "src": "/photos/img-5602.jpg",
+    "width": 1500,
+    "height": 2000,
+    "date": "2023-05-14T13:28:21",
     "caption": "",
     "focus": "50% 50%"
   },
@@ -200,6 +310,26 @@
     "focus": "50% 25%"
   },
   {
+    "id": "img-2748",
+    "source": "IMG_2748.PNG",
+    "src": "/photos/img-2748.jpg",
+    "width": 923,
+    "height": 2000,
+    "date": "2025-03-25T20:11:59",
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
+    "id": "img-2829",
+    "source": "IMG_2829.jpeg",
+    "src": "/photos/img-2829.jpg",
+    "width": 1500,
+    "height": 2000,
+    "date": "2026-06-15T11:05:24",
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
     "id": "img-3026",
     "source": "IMG_3026.heic",
     "src": "/photos/img-3026.jpg",
@@ -280,16 +410,6 @@
     "focus": "50% 50%"
   },
   {
-    "id": "img-2377",
-    "source": "IMG_2377.JPG",
-    "src": "/photos/img-2377.jpg",
-    "width": 1500,
-    "height": 2000,
-    "date": null,
-    "caption": "",
-    "focus": "50% 50%"
-  },
-  {
     "id": "img-2395",
     "source": "IMG_2395.JPG",
     "src": "/photos/img-2395.jpg",
@@ -330,11 +450,41 @@
     "focus": "50% 50%"
   },
   {
+    "id": "img-3521",
+    "source": "IMG_3521.JPG",
+    "src": "/photos/img-3521.jpg",
+    "width": 720,
+    "height": 960,
+    "date": null,
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
+    "id": "img-3817",
+    "source": "IMG_3817.JPG",
+    "src": "/photos/img-3817.jpg",
+    "width": 750,
+    "height": 1334,
+    "date": null,
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
     "id": "img-3845",
     "source": "IMG_3845.JPG",
     "src": "/photos/img-3845.jpg",
     "width": 1200,
     "height": 1600,
+    "date": null,
+    "caption": "",
+    "focus": "50% 50%"
+  },
+  {
+    "id": "img-4113",
+    "source": "IMG_4113.JPG",
+    "src": "/photos/img-4113.jpg",
+    "width": 600,
+    "height": 800,
     "date": null,
     "caption": "",
     "focus": "50% 50%"
